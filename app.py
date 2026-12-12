@@ -8,11 +8,11 @@ app = Flask(__name__)
 # Configuracion de la base de datos (lee variables de entorno)
 # ------------------------------------------------------------
 DB_CONFIG = {
-    "host": os.environ.get("MYSQL_HOST"),
-    "port": int(os.environ.get("MYSQL_PORT", 3306)),
-     "user": os.environ.get("MYSQL_USER"),
-    "password": os.environ.get("MYSQL_PASSWORD"),
-    "database": os.environ.get("MYSQL_DB", "defaultdb"),
+    "host": os.environ.get("mysql-xxxxx.aivencloud.com"),
+    "port": int(os.environ.get("12345", 3306)),
+     "user": os.environ.get("avnadmin"),
+    "password": os.environ.get("tu_contrasena_segura"),
+    "database": os.environ.get("defaultdb"),
     "ssl": {"ca": "aiven-ca.pem"},
     "cursorclass": pymysql.cursors.DictCursor,
     "charset": "utf8mb4",
