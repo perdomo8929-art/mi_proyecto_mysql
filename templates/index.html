@@ -1,1 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Proyecto con MySQL en Aiven</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 20px; }
+        .contenedor { max-width: 700px; margin: auto; background: white; padding: 25px;
+                      border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; }
+        input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+        button { padding: 10px; background: #2980b9; color: white; border: none;
+                 border-radius: 6px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #1f618d; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #ecf0f1; }
+        .vacio { text-align: center; color: #888; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Registro de Saludos (MySQL + Aiven)</h1>
 
+        <form action="{{ url_for('guardar') }}" method="POST">
+            <input type="text" name="nombre" placeholder="Tu nombre"
+                   maxlength="100" required>
+            <textarea name="mensaje" rows="3" placeholder="Escribe un mensaje..."
+                       maxlength="5000" required></textarea>
+            <button type="submit">Guardar en la base de datos</button>
+        </form>
+
+        <h2>Mensajes guardados</h2>
+        {% if datos %}
+            <table>
+                <thead>
+                     <tr><th>ID</th><th>Nombre</th><th>Mensaje</th></tr>
+                </thead>
+                <tbody>
+                    {% for fila in datos %}
+                    <tr>
+                        <td>{{ fila.id }}</td>
+                        <td>{{ fila.nombre }}</td>
+                        <td>{{ fila.mensaje }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="vacio">Aun no hay mensajes. Se el primero en escribir uno!</p>
+        {% endif %}
+    </div>
+</body>
+</html>
