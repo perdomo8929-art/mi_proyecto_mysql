@@ -10,11 +10,11 @@ CERT_PATH = os.path.join(BASE_DIR, "aiven-ca.pem")
 
 def get_connection():
    """Crea y devuelve una conexion SSL a MySQL."""
-   host = os.environ.get("mysql-cc257b3-valeryperdomo48-c9c1.j.aivencloud.com", "").strip()
-   user = os.environ.get("avnadmin", "").strip()
-   password = os.environ.get("AVNS_M9niLIWfXDr87GYq-p4", "").strip()
-   database = os.environ.get("defaultdb", "defaultdb").strip() or "defaultdb"
-   port_raw = os.environ.get("17059", "3306").strip()
+   host = os.environ.get("MYSQL_HOST", "mysql-cc257b3-valeryperdomo48-c9c1.j.aivencloud.com").strip()
+   user = os.environ.get("MYSQL_USER", "avnadmin").strip()
+   password = os.environ.get("MYSQL_PASSWORD", "AVNS_M9niLIWfXDr87GYq-p4").strip()
+   database = os.environ.get("MYSQL_DB", "defaultdb").strip() or "defaultdb"
+   port_raw = os.environ.get("MYSQL_PORT", "17059").strip()
 
    if not all([host, user, password]):
        raise ValueError(
